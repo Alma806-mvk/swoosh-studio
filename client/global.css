@@ -1,0 +1,181 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * FlowForge Dark Theme
+   * Tailwind CSS theme variables for FlowForge branding
+   */
+  :root {
+    --background: 210 11% 4%;
+    --foreground: 0 0% 98%;
+
+    --card: 210 11% 4%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 210 11% 4%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 195 100% 51%;
+    --primary-foreground: 210 11% 4%;
+
+    --secondary: 210 11% 8%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 210 11% 8%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 210 11% 8%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 210 11% 12%;
+    --input: 210 11% 8%;
+    --ring: 195 100% 51%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 210 11% 4%;
+    --sidebar-foreground: 0 0% 65%;
+    --sidebar-primary: 195 100% 51%;
+    --sidebar-primary-foreground: 210 11% 4%;
+    --sidebar-accent: 210 11% 8%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 210 11% 12%;
+    --sidebar-ring: 195 100% 51%;
+  }
+
+  .dark {
+    --background: 210 11% 4%;
+    --foreground: 0 0% 98%;
+
+    --card: 210 11% 4%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 210 11% 4%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 195 100% 51%;
+    --primary-foreground: 210 11% 4%;
+
+    --secondary: 210 11% 8%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 210 11% 8%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 210 11% 8%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 210 11% 12%;
+    --input: 210 11% 8%;
+    --ring: 195 100% 51%;
+    --sidebar-background: 210 11% 4%;
+    --sidebar-foreground: 0 0% 65%;
+    --sidebar-primary: 195 100% 51%;
+    --sidebar-primary-foreground: 210 11% 4%;
+    --sidebar-accent: 210 11% 8%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 210 11% 12%;
+    --sidebar-ring: 195 100% 51%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    @apply dark;
+  }
+
+  body {
+    @apply bg-dark-gradient text-white font-sans antialiased;
+    min-height: 100vh;
+  }
+
+  /* Custom scrollbar for dark theme */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0A0A0A;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #555;
+  }
+}
+
+@layer components {
+  .electric-glow {
+    box-shadow: 0 0 20px rgba(0, 164, 255, 0.5);
+    border: 1px solid rgba(0, 164, 255, 0.3);
+  }
+
+  .electric-glow:hover {
+    box-shadow: 0 0 30px rgba(0, 164, 255, 0.7);
+    border: 1px solid rgba(0, 164, 255, 0.5);
+  }
+
+  .workflow-node {
+    @apply bg-gray-800 border border-gray-600 rounded-lg p-3 relative;
+    min-width: 120px;
+    min-height: 60px;
+  }
+
+  .workflow-connection {
+    stroke: #00A4FF;
+    stroke-width: 2;
+    fill: none;
+    stroke-dasharray: 5;
+    animation: draw-line 1s ease-out forwards;
+  }
+
+  .space-background {
+    position: relative;
+    background: radial-gradient(ellipse at top, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                linear-gradient(135deg, #0F0B1A 0%, #1A0B2E 25%, #16213E 50%, #0E4B99 75%, #2563EB 100%);
+    overflow: hidden;
+  }
+
+  .space-background::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><circle cx="100" cy="100" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="300" cy="200" r="1.5" fill="rgba(255,255,255,0.08)"/><circle cx="500" cy="150" r="1" fill="rgba(255,255,255,0.12)"/><circle cx="700" cy="300" r="1.2" fill="rgba(255,255,255,0.09)"/><circle cx="200" cy="400" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="800" cy="500" r="1.5" fill="rgba(255,255,255,0.07)"/><circle cx="150" cy="600" r="1" fill="rgba(255,255,255,0.11)"/><circle cx="600" cy="700" r="1.3" fill="rgba(255,255,255,0.08)"/><circle cx="400" cy="800" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="900" cy="200" r="1.2" fill="rgba(255,255,255,0.09)"/></svg>') repeat;
+    animation: float 20s linear infinite;
+    pointer-events: none;
+  }
+
+  .space-background::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(168, 85, 247, 0.03) 50%, rgba(59, 130, 246, 0.03) 70%, transparent 90%);
+    animation: flow 30s ease-in-out infinite;
+    pointer-events: none;
+  }
+}
